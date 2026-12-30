@@ -1,0 +1,1 @@
+document.querySelectorAll('.delete-item').forEach(button=>button.addEventListener('click',async()=>{if(!confirm('Remove this item from your wardrobe?'))return;const response=await fetch(`/closet/items/${button.dataset.id}`,{method:'DELETE'});if(response.ok)location.reload();else alert('Could not remove this item. Please try again.')}));
